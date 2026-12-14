@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ateliê Família Alves · Feito à mão, de mãe para filha</title>
+<meta name="description" content="Amigurumis da Duda e Biscuits da Adriana. Peças feitas à mão em João Pessoa e Timbaúba, com envio para todo o Brasil. Coleção de Natal com produção limitada.">
+<meta property="og:title" content="Ateliê Família Alves">
+<meta property="og:description" content="Feito à mão, de mãe para filha, para a sua família. Encomendas de Natal abertas.">
+</head>
+<body style="margin:0">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,500&family=Caveat:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap');
+.afa{--creme:#fbf5ea;--creme2:#f4ead8;--pinho:#1d4d39;--pinho2:#2c6b50;--verm:#c8302f;--verm2:#a8231f;--ouro:#e3b04b;--tinta:#2b2420;--suave:#6b5d52;--linha:#e3d5bf;
+  background:var(--creme);color:var(--tinta);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.afa *{box-sizing:border-box}
+.afa h1,.afa h2,.afa h3{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.08;margin:0;color:inherit;letter-spacing:-.01em}
+.afa p{margin:0}
+.afa a{color:inherit}
+.afa img{max-width:100%;display:block}
+.afa-wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.afa-mao{font-family:Caveat,cursive;font-weight:700;letter-spacing:.01em}
+.afa section{padding:72px 0;position:relative}
+
+/* topo */
+.afa-topo{background:var(--pinho);color:#f6efe2}
+.afa-topo .afa-wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:14px}
+.afa-logo{font-family:Fraunces,serif;font-weight:900;font-size:19px;text-decoration:none;display:flex;align-items:center;gap:8px}
+.afa-logo i{font-style:normal;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50% 46% 52% 48%;background:var(--verm);font-size:17px}
+.afa-topo nav{display:flex;gap:18px;font-weight:700;font-size:15px}
+.afa-topo nav a{text-decoration:none;opacity:.85}
+.afa-topo nav a:hover{opacity:1}
+@media(max-width:700px){.afa-topo nav .afa-esc{display:none}}
+
+/* hero */
+.afa-hero{background:var(--pinho);color:#f6efe2;padding:28px 0 120px!important;overflow:hidden}
+.afa-hero .afa-wrap{display:grid;gap:36px;align-items:center}
+@media(min-width:860px){.afa-hero .afa-wrap{grid-template-columns:1.05fr .95fr}}
+.afa-ola{font-size:30px;color:var(--ouro);display:block;margin-bottom:4px;transform:rotate(-2deg);transform-origin:left}
+.afa-hero h1{font-size:clamp(40px,7.4vw,68px);font-weight:700}
+.afa-hero h1 em{font-style:italic;font-weight:500;color:#ffd9a8}
+.afa .afa-sub{font-size:19px;margin:18px 0 26px;color:#dfe9e0;max-width:36ch}
+.afa-sub b{color:#fff}
+.afa-btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.afa-btn{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 26px;border-radius:999px;font:800 17px Nunito,sans-serif;text-decoration:none!important;transition:transform .2s,box-shadow .2s}
+.afa-btn:hover{transform:translateY(-2px) rotate(-1deg)}
+.afa-btn-wa{background:var(--verm);color:#fff!important;box-shadow:0 6px 0 var(--verm2)}
+.afa-btn-wa:hover{box-shadow:0 8px 0 var(--verm2)}
+.afa-btn-cl{border:2px dashed #f6efe2aa;color:#f6efe2!important}
+.afa-btn svg{width:22px;height:22px;flex:none}
+
+.afa-vagas{margin-top:28px;background:var(--creme);color:var(--tinta);border-radius:26px 32px 24px 30px;padding:18px 22px;max-width:420px;position:relative;transform:rotate(-1deg);box-shadow:0 14px 30px #0003}
+.afa-vagas:before{content:"";position:absolute;inset:7px;border:2px dashed var(--linha);border-radius:20px 26px 18px 24px;pointer-events:none}
+.afa-vagas .afa-mao{font-size:24px;color:var(--verm)}
+.afa-vagas .afa-num{font-family:Fraunces,serif;font-weight:900;font-size:40px;line-height:1}
+.afa-vagas .afa-num span{color:var(--verm)}
+.afa-vagas .afa-num small{font:700 17px Nunito,sans-serif;color:var(--suave)}
+.afa-barra{height:12px;background:var(--creme2);border-radius:9px;margin:10px 0 6px;overflow:hidden}
+.afa-barra i{display:block;height:100%;width:0;background:repeating-linear-gradient(-45deg,var(--verm) 0 10px,#d9453f 10px 20px);border-radius:9px;transition:width .8s}
+.afa-vagas small.afa-obs{display:block;font-size:14px;color:var(--suave)}
+
+/* foto orgânica */
+.afa-foto{margin:0;position:relative;overflow:hidden;background:var(--creme2);display:grid;place-items:center}
+.afa-foto img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.afa-foto img[src=""],.afa-foto img:not([src]){display:none}
+.afa-ph{font:700 15px Nunito,sans-serif;color:var(--suave);text-align:center;padding:18px;display:flex;flex-direction:column;align-items:center;gap:6px;border:2px dashed #c9b593;border-radius:inherit;position:absolute;inset:10px;justify-content:center;background:repeating-linear-gradient(45deg,transparent 0 14px,#00000006 14px 28px)}
+.afa-ph span{font-size:30px}
+.afa-foto img:not([src=""]) ~ .afa-ph{display:none}
+.afa-hero-foto img{object-position:50% 100%}
+.afa-hero-foto{background:#ffffff12;width:100%;max-width:420px;aspect-ratio:3/4.4;justify-self:center;border-radius:58% 42% 48% 52% / 46% 54% 46% 54%;box-shadow:0 0 0 10px #ffffff14,0 24px 50px #0000004d}
+.afa-hero-foto .afa-ph{border-color:#ffffff66;color:#e9f1ea;background:transparent}
+.afa-hero-wrap{position:relative;justify-self:center;width:100%;max-width:480px}
+.afa-etq{position:absolute;bottom:6%;left:-4%;background:var(--ouro);color:var(--tinta);font-size:26px;padding:6px 18px 4px;border-radius:12px 18px 14px 16px;transform:rotate(-6deg);box-shadow:0 8px 18px #0003}
+.afa-etq:before{content:"";position:absolute;left:-7px;top:50%;width:12px;height:12px;border-radius:50%;background:var(--pinho);transform:translateY(-50%)}
+
+/* ondas */
+.afa-onda{position:absolute;left:0;right:0;bottom:-1px;height:70px;width:100%;display:block}
+
+/* duas mãos */
+.afa-tit{text-align:center;margin-bottom:40px}
+.afa-tit .afa-mao{font-size:28px;color:var(--verm);display:block;transform:rotate(-2deg)}
+.afa-tit h2{font-size:clamp(32px,5.6vw,50px)}
+.afa-tit p{color:var(--suave);margin-top:10px;font-size:18px}
+.afa-duas{display:grid;gap:34px}
+@media(min-width:760px){.afa-duas{grid-template-columns:1fr 1fr;gap:44px}}
+.afa-artesa .afa-foto{aspect-ratio:1/1;border-radius:48% 52% 44% 56% / 55% 45% 55% 45%;margin-bottom:22px}
+.afa-artesa:first-child .afa-foto img{object-position:50% 50%}
+.afa-artesa:nth-child(2) .afa-foto{border-radius:55% 45% 58% 42% / 42% 58% 42% 58%}
+.afa-artesa h3{font-size:30px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.afa-artesa h3 .afa-mao{font-size:24px;color:var(--pinho2);font-weight:700}
+.afa-artesa p{color:var(--suave);margin-top:8px}
+.afa-artesa .afa-ig{display:inline-block;margin-top:12px;font-weight:800;color:var(--pinho);text-decoration:none;border-bottom:2px dashed currentColor}
+.afa-nota{font-size:14px;font-style:italic;color:#9a7b4f}
+
+/* coleção */
+.afa-colecao{background:var(--creme2)}
+.afa-colecao:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#d8c6a6 1.2px,transparent 1.4px);background-size:22px 22px;opacity:.5;pointer-events:none}
+.afa-grid{display:grid;gap:26px;position:relative}
+@media(min-width:620px){.afa-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:980px){.afa-grid{grid-template-columns:1fr 1fr 1fr}}
+.afa-prod{background:#fffdf8;border-radius:28px 34px 26px 32px;padding:14px 14px 22px;box-shadow:0 2px 0 var(--linha),0 14px 28px #5b42200f;position:relative;transition:transform .25s}
+.afa-prod:hover{transform:translateY(-4px) rotate(-.6deg)}
+.afa-r1{transform:rotate(.6deg)}.afa-r2{transform:rotate(-.5deg)}
+.afa-foto-prod{aspect-ratio:4/5;border-radius:22px 28px 20px 26px;margin-bottom:16px}
+.afa-prod h3{font-size:23px;padding:0 8px}
+.afa-prod p{color:var(--suave);font-size:15.5px;padding:6px 8px 0}
+.afa-preco{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:12px 8px 0}
+.afa-preco strong{font-family:Fraunces,serif;font-size:30px;color:var(--verm);font-weight:900}
+.afa-preco small{font-weight:800;font-size:14px;background:#f8e2d4;color:var(--verm2);padding:3px 10px;border-radius:999px}
+.afa-link{display:inline-block;margin:14px 8px 0;font-weight:800;color:var(--pinho)!important;text-decoration:none;border-bottom:2px dashed currentColor}
+.afa-selo{position:absolute;top:2px;right:8px;background:var(--verm);color:#fff;font:800 13px Nunito,sans-serif;padding:7px 12px;border-radius:999px;transform:rotate(6deg);z-index:2;box-shadow:0 4px 10px #0002}
+.afa-grid4{}
+@media(min-width:980px){.afa-grid4{grid-template-columns:repeat(4,1fr)}.afa-grid4 .afa-prod h3{font-size:21px}}
+.afa-comprar{display:flex;justify-content:center;align-items:center;min-height:48px;margin:16px 8px 0;border-radius:999px;background:var(--verm);color:#fff!important;font-weight:800;text-decoration:none!important;box-shadow:0 4px 0 var(--verm2);transition:transform .2s}
+.afa-comprar:hover{transform:translateY(-2px)}
+.afa-kits{margin-top:56px;position:relative}
+.afa-kitgrid{display:grid;gap:22px}
+@media(min-width:760px){.afa-kitgrid{grid-template-columns:repeat(3,1fr);align-items:end}}
+.afa-kit{background:#fffdf8;border:2px dashed var(--linha);border-radius:26px 32px 24px 30px;padding:22px 18px 20px;text-align:center;position:relative}
+.afa-kit h3{font-size:26px}
+.afa-kit p{color:var(--suave);font-size:15.5px;margin-top:4px}
+.afa-kit .afa-preco{justify-content:center}
+.afa-kit-dest{background:var(--pinho);color:#f6efe2;border:0;padding-top:34px;box-shadow:0 16px 30px #1d4d3933}
+.afa-kit-dest p{color:#dfe9e0}
+.afa-kit-dest .afa-preco strong{color:var(--ouro)}
+.afa-kit-dest .afa-preco small{background:#ffffff22;color:#fff}
+.afa-kit-dest .afa-comprar{background:var(--ouro);color:var(--tinta)!important;box-shadow:0 4px 0 #b8862c}
+.afa .afa-pag-info{text-align:center;margin-top:26px;color:var(--suave);position:relative}
+.afa-em-breve{display:inline-block;background:var(--ouro);color:var(--tinta);font:800 13px Nunito,sans-serif;padding:5px 12px;border-radius:999px;transform:rotate(-3deg);margin-bottom:8px}
+.afa-tabela{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:-14px 0 30px;position:relative}
+.afa-tabela span{background:#fffdf8;border:2px dashed var(--linha);border-radius:999px;padding:6px 14px;font-size:15px;color:var(--suave)}
+.afa-tabela b{color:var(--tinta)}.afa-tabela i{font-style:normal;font-weight:800;color:var(--verm);margin-left:4px}
+.afa-qtd{display:flex;align-items:center;justify-content:space-between;margin:16px 8px 0;background:var(--creme);border-radius:999px;padding:5px}
+.afa-qtd button{width:44px;height:44px;border-radius:50%;border:0;background:var(--pinho);color:#fff;font:800 24px Nunito,sans-serif;cursor:pointer;line-height:1}
+.afa-qtd button:disabled{opacity:.35;cursor:default}
+.afa-qtd output{font:900 24px Fraunces,serif}
+.afa-prod.afa-tem{box-shadow:0 0 0 3px var(--verm),0 14px 28px #5b42201a}
+button.afa-comprar{border:0;cursor:pointer;font-family:Nunito,sans-serif;font-size:16px;width:calc(100% - 16px)}
+.afa-carrinho{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;background:var(--tinta);color:#fff;border-radius:22px 26px 20px 24px;padding:10px 10px 10px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 14px 34px #0006;max-width:640px;margin:0 auto}
+.afa-carrinho[hidden]{display:none}
+.afa-carrinho b{display:block;font-size:16px}.afa-carrinho span{display:block;font-size:12.5px;opacity:.85;line-height:1.3}
+.afa-c-dir{display:flex;align-items:center;gap:10px}
+.afa-c-dir strong{font:900 20px Fraunces,serif;color:var(--ouro);white-space:nowrap}
+.afa-carrinho .afa-comprar{margin:0;width:auto;padding:0 18px;min-height:46px}
+.afa-tem-carrinho .afa-flut{bottom:92px}
+.afa-modal{position:fixed;inset:0;z-index:80;background:#1d1510aa;display:flex;align-items:flex-end;justify-content:center}
+.afa-modal[hidden]{display:none}
+@media(min-width:700px){.afa-modal{align-items:center}}
+.afa-m-caixa{background:var(--creme);width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:28px 28px 0 0;padding:26px 22px 22px;position:relative}
+@media(min-width:700px){.afa-m-caixa{border-radius:28px}}
+.afa-m-caixa h2{font-size:32px;margin-bottom:10px}
+.afa-m-fechar{position:absolute;top:12px;right:14px;width:40px;height:40px;border-radius:50%;border:0;background:var(--creme2);font-size:24px;cursor:pointer}
+.afa-m-lista{list-style:none;padding:0;margin:0 0 16px;border-top:2px dashed var(--linha)}
+.afa-m-lista li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:2px dashed var(--linha)}
+.afa-m-lista li.afa-desc{color:var(--pinho2);font-weight:700}
+#afa-form label{display:block;font-weight:700;font-size:15px;margin-bottom:12px}
+#afa-form input:not([type=radio]){display:block;width:100%;margin-top:4px;min-height:48px;border:2px solid var(--linha);border-radius:14px;padding:0 14px;font:16px Nunito,sans-serif;background:#fffdf8}
+#afa-form input:focus{outline:none;border-color:var(--pinho2)}
+#afa-form fieldset{border:0;padding:0;margin:4px 0 12px}
+#afa-form legend{font-weight:800;margin-bottom:6px}
+#afa-form .afa-op{display:flex;gap:10px;align-items:center;font-weight:600;background:#fffdf8;border:2px solid var(--linha);border-radius:14px;padding:10px 12px;margin-bottom:8px;flex-wrap:wrap}
+#afa-form .afa-op input{width:20px;height:20px;accent-color:var(--verm);flex:none}
+#afa-form .afa-op span{flex:1}
+#afa-form .afa-op small{width:100%;padding-left:30px;color:var(--suave);font-weight:600}
+.afa-m-total{display:flex;justify-content:space-between;align-items:baseline;margin:8px 0 14px;font-weight:800}
+.afa-m-total strong{font:900 30px Fraunces,serif;color:var(--verm)}
+#afa-pagar{width:100%;margin:0}
+.afa .afa-m-obs{font-size:13.5px;color:var(--suave);margin-top:10px;text-align:center}
+.afa-minis{display:flex;gap:8px;margin:-6px 8px 14px}
+.afa-mini{flex:1;aspect-ratio:1;padding:0;border:2px solid transparent;border-radius:12px;overflow:hidden;cursor:pointer;background:var(--creme2);opacity:.7;transition:opacity .2s,border-color .2s}
+.afa-foto-prod img{object-position:50% 35%}
+.afa-fio{display:block;margin-top:6px;font-weight:700;color:var(--pinho2);font-size:14.5px}
+.afa-aviso{display:block;margin:-4px 8px 10px;font-size:12.5px;color:var(--suave);font-style:italic}
+.afa-mini img{width:100%;height:100%;object-fit:cover}
+.afa-mini.afa-on,.afa-mini:hover{opacity:1;border-color:var(--verm)}
+.afa-perso{position:relative;margin-top:34px;background:var(--pinho);color:#f6efe2;border-radius:26px 34px 28px 30px;padding:22px 24px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.afa-perso b{font-family:Fraunces,serif;font-size:34px;color:var(--ouro)}
+
+/* passos */
+.afa-passos{display:grid;gap:22px;counter-reset:p;list-style:none;padding:0;margin:0}
+@media(min-width:820px){.afa-passos{grid-template-columns:repeat(4,1fr)}}
+.afa-passos li{position:relative;padding:62px 4px 0}
+.afa-passos li:before{counter-increment:p;content:counter(p);position:absolute;top:0;left:0;width:48px;height:48px;display:grid;place-items:center;font:900 24px Fraunces,serif;background:var(--ouro);color:var(--tinta);border-radius:52% 48% 46% 54% / 48% 56% 44% 52%}
+.afa-passos li:nth-child(even):before{background:#f3c7b8}
+.afa-passos h3{font-size:21px;margin-bottom:6px}
+.afa-passos p{color:var(--suave);font-size:16px}
+.afa-emb{margin-top:30px;text-align:center;font-size:24px;color:var(--pinho2)}
+
+/* prazos */
+.afa-prazos{background:var(--verm);color:#fff;padding:0!important}
+.afa-prazos .afa-wrap{display:grid;gap:0;padding-top:34px;padding-bottom:34px}
+@media(min-width:760px){.afa-prazos .afa-wrap{grid-template-columns:repeat(3,1fr)}}
+.afa-prazos div div{padding:14px 10px;border-bottom:2px dashed #ffffff55}
+@media(min-width:760px){.afa-prazos div div{border-bottom:0;border-right:2px dashed #ffffff55;padding:6px 24px}.afa-prazos div div:last-child{border:0}}
+.afa-prazos .afa-mao{font-size:24px;color:#ffe2b8;display:block}
+.afa-prazos strong{font-family:Fraunces,serif;font-size:26px}
+#afa-conta{display:block;margin-top:4px;font-weight:700;font-size:15px;opacity:.9}
+
+/* sobre */
+.afa-sobre .afa-wrap{display:grid;gap:36px;align-items:center}
+@media(min-width:860px){.afa-sobre .afa-wrap{grid-template-columns:.9fr 1.1fr}}
+.afa-sobre .afa-foto{aspect-ratio:5/4;border-radius:40% 60% 52% 48% / 52% 44% 56% 48%}
+.afa-sobre .afa-foto-maos{aspect-ratio:4/5;max-width:420px;width:100%;justify-self:center;box-shadow:0 0 0 10px var(--creme2),0 20px 40px #5b42202e}
+.afa-foto-maos img{object-position:50% 30%}
+.afa-sobre h2{font-size:clamp(30px,5vw,44px);margin-bottom:14px}
+.afa-sobre p{color:var(--suave);margin-bottom:12px}
+.afa-depois{margin-top:18px;background:#fffdf8;border:2px dashed var(--linha);border-radius:22px 28px 20px 26px;padding:16px 20px}
+.afa-depois .afa-mao{font-size:24px;color:var(--verm)}
+
+/* final */
+.afa-final{background:var(--pinho);color:#f6efe2;text-align:center;overflow:hidden}
+.afa-final h2{font-size:clamp(36px,6.4vw,58px)}
+.afa-final p{margin:14px auto 28px;max-width:40ch;color:#dfe9e0;font-size:18px}
+.afa-final .afa-btns{justify-content:center}
+.afa .afa-rod{margin-top:46px;font-size:15px;opacity:.85}
+.afa-rod a{text-decoration:none;border-bottom:1px dashed}
+.afa-neve{position:absolute;inset:0;pointer-events:none;opacity:.18;background-image:radial-gradient(#fff 1.5px,transparent 2px),radial-gradient(#fff 1px,transparent 1.5px);background-size:60px 60px,34px 34px;background-position:0 0,17px 22px}
+
+/* whatsapp flutuante (celular) */
+.afa-flut{position:fixed;right:16px;bottom:16px;z-index:50;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 20px #0004;transition:transform .2s}
+.afa-flut:hover{transform:scale(1.07)}
+.afa-flut svg{width:32px;height:32px;fill:#fff}
+
+/* encerrado */
+.afa-fechado .afa-vagas .afa-num{font-size:30px}
+@media (prefers-reduced-motion:reduce){.afa *{transition:none!important}}
+</style>
+
+<div class="afa" id="afa">
+  <header class="afa-topo">
+    <div class="afa-wrap">
+      <a class="afa-logo" href="#afa"><i>🧶</i>Ateliê Família Alves</a>
+      <nav>
+        <a class="afa-esc" href="#afa-colecao">Natal</a>
+        <a class="afa-esc" href="#afa-como">Como encomendar</a>
+        <a href="https://www.instagram.com/ateliefamiliaalves/" target="_blank" rel="noopener">Instagram</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="afa-hero">
+    <div class="afa-wrap">
+      <div>
+        <span class="afa-mao afa-ola">Encomendas de Natal abertas ✦</span>
+        <h1>Feito à mão, <em>de mãe para filha,</em> para a sua família.</h1>
+        <p class="afa-sub"><b>Amigurumis da Duda</b> e <b>Biscuits da Adriana</b>: peças feitas uma a uma, com carinho, em João Pessoa e Timbaúba, enviadas para todo o Brasil.</p>
+        <div class="afa-btns">
+          <a class="afa-btn afa-btn-wa" href="#afa-colecao">Montar meu pedido</a>
+          <a class="afa-btn afa-btn-cl" href="https://wa.me/5581992627544?text=Oi%21%20Vi%20o%20site%20do%20Ateli%C3%AA%20Fam%C3%ADlia%20Alves%20e%20tenho%20uma%20d%C3%BAvida%3A%20" target="_blank" rel="noopener">Dúvidas? WhatsApp</a>
+        </div>
+        <div class="afa-vagas" id="afa-vagas">
+          <span class="afa-mao">corre, que é feito à mão!</span>
+          <div class="afa-num"><span id="afa-vr">20</span> <small>de <span id="afa-vt" style="color:inherit">20</span> peças ainda disponíveis</small></div>
+          <div class="afa-barra"><i id="afa-bar"></i></div>
+          <small class="afa-obs" id="afa-obs"><b id="afa-pct">0%</b> da produção de Natal já está reservada.</small>
+        </div>
+      </div>
+      <div class="afa-hero-wrap">
+        <figure class="afa-foto afa-hero-foto">
+          <img src="fotos/hero-grupo.webp" alt="Urso marrom, rena e boneco de neve de amigurumi juntos">
+          <figcaption class="afa-ph"><span>📷</span>FOTO PRINCIPAL<br>os 3 bonequinhos de Natal<br>(vertical, 4:5)</figcaption>
+        </figure>
+        <span class="afa-etq afa-mao">feito com amor</span>
+      </div>
+    </div>
+    <svg class="afa-onda" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path fill="#fbf5ea" d="M0 40 C 180 5, 360 70, 560 38 S 940 0, 1120 34 S 1360 62, 1440 30 V70 H0Z"/></svg>
+  </section>
+
+  <section>
+    <div class="afa-wrap">
+      <div class="afa-tit">
+        <span class="afa-mao">duas mãos, um ateliê</span>
+        <h2>Mãe e filha, cada uma com a sua arte</h2>
+      </div>
+      <div class="afa-duas">
+        <div class="afa-artesa">
+          <figure class="afa-foto"><img src="fotos/duda-urso.webp" alt="Urso marrom de amigurumi pendurado na árvore de Natal" loading="lazy"><figcaption class="afa-ph"><span>📷</span>FOTO: um amigurumi da Duda<br>(quadrada)</figcaption></figure>
+          <h3>Amigurumis <span class="afa-mao">da Duda</span></h3>
+          <p>Bonequinhos de crochê feitos ponto a ponto pela Duda, estudante de artes visuais. São eles que estrelam a coleção de Natal.</p>
+        </div>
+        <div class="afa-artesa">
+          <figure class="afa-foto"><img src="fotos/adriana-biscuit.webp" alt="Bolo decorado com baleia, golfinho e bichinhos do mar em biscuit" loading="lazy"><figcaption class="afa-ph"><span>📷</span>FOTO: um biscuit da Adriana<br>(quadrada)</figcaption></figure>
+          <span class="afa-em-breve">a partir de janeiro</span>
+          <h3>Biscuits <span class="afa-mao">da Adriana</span></h3>
+          <p>Peças em biscuit modeladas à mão pela Adriana, como topos de bolo e lembrancinhas.</p>
+          <p class="afa-nota">[suposição: confirmar com a Adriana o que ela oferece]</p>
+          <a class="afa-ig" href="https://www.instagram.com/adriannabiscuit/" target="_blank" rel="noopener">Instagram: @adriannabiscuit</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="afa-colecao" id="afa-colecao">
+    <div class="afa-wrap" style="position:relative">
+      <div class="afa-tit">
+        <span class="afa-mao">coleção de Natal</span>
+        <h2>Monte o seu kit</h2>
+        <p>Quatro amigurumis de cerca de 11 cm, para pendurar na árvore ou dar de presente. Escolha os personagens e quantos quiser: o desconto entra sozinho.</p>
+      </div>
+      <div class="afa-tabela" aria-label="Preços">
+        <span><b>1</b> peça <i>R$ 49</i></span><span><b>2</b> peças <i>R$ 89</i></span><span><b>3</b> peças <i>R$ 125</i></span><span><b>4</b> peças <i>R$ 159</i></span>
+      </div>
+      <div class="afa-grid afa-grid4">
+      <article class="afa-prod afa-r0" data-id="rena">
+        <figure class="afa-foto afa-foto-prod">
+          <img src="fotos/rena-1.webp" alt="Rena em amigurumi" loading="lazy">
+          <figcaption class="afa-ph"><span>📷</span>FOTO: rena</figcaption>
+        </figure>
+        <div class="afa-minis"><button type="button" class="afa-mini afa-on" data-foto="fotos/rena-1.webp" aria-label="Rena em amigurumi: na árvore"><img src="fotos/rena-1.webp" alt="" loading="lazy"></button><button type="button" class="afa-mini" data-foto="fotos/rena-2.webp" aria-label="Rena em amigurumi: frente"><img src="fotos/rena-2.webp" alt="" loading="lazy"></button><button type="button" class="afa-mini" data-foto="fotos/rena-3.webp" aria-label="Rena em amigurumi: costas"><img src="fotos/rena-3.webp" alt="" loading="lazy"></button><button type="button" class="afa-mini" data-foto="fotos/rena-4.webp" aria-label="Rena em amigurumi: perfil"><img src="fotos/rena-4.webp" alt="" loading="lazy"></button></div>
+        <h3>Rena</h3>
+        <p>Com chifrinhos, pronta para pendurar na árvore.</p>
+        <div class="afa-preco"><strong>R$ 49</strong><small>cerca de 11 cm</small></div>
+        <div class="afa-qtd" aria-label="Quantidade de Rena">
+          <button type="button" data-menos="rena" aria-label="Tirar Rena">−</button>
+          <output id="afa-q-rena">0</output>
+          <button type="button" data-mais="rena" aria-label="Adicionar Rena">+</button>
+        </div>
+      </article>
+      <article class="afa-prod afa-r1" data-id="neve">
+        <figure class="afa-foto afa-foto-prod">
+          <img src="fotos/neve-1.webp" alt="Boneco de neve em amigurumi" loading="lazy">
+          <figcaption class="afa-ph"><span>📷</span>FOTO: boneco de neve</figcaption>
+        </figure>
+        <div class="afa-minis"><button type="button" class="afa-mini afa-on" data-foto="fotos/neve-1.webp" aria-label="Boneco de neve em amigurumi: na árvore"><img src="fotos/neve-1.webp" alt="" loading="lazy"></button><button type="button" class="afa-mini" data-foto="fotos/neve-2.webp" aria-label="Boneco de neve em amigurumi: frente"><img src="fotos/neve-2.webp" alt="" loading="lazy"></button><button type="button" class="afa-mini" data-foto="fotos/neve-3.webp" aria-label="Boneco de neve em amigurumi: costas"><img src="fotos/neve-3.webp" alt="" loading="lazy"></button><button type="button" class="afa-mini" data-foto="fotos/neve-4.webp" aria-label="Boneco de neve em amigurumi: perfil"><img src="fotos/neve-4.webp" alt="" loading="lazy"></button></div>
+        <h3>Boneco de neve</h3>
+        <p>De gorro e cachecol, o clássico do Natal.</p>
+        <div class="afa-preco"><strong>R$ 49</strong><small>cerca de 11 cm</small></div>
+        <div class="afa-qtd" aria-label="Quantidade de Boneco de neve">
+          <button type="button" data-menos="neve" aria-label="Tirar Boneco de neve">−</button>
+          <output id="afa-q-neve">0</output>
+          <button type="button" data-mais="neve" aria-label="Adicionar Boneco de neve">+</button>
+        </div>
+      </article>
+      <article class="afa-prod afa-r2" data-id="polar">
+        <figure class="afa-foto afa-foto-prod">
+          <img src="fotos/polar-1.webp" alt="Urso polar em amigurumi" loading="lazy">
+          <figcaption class="afa-ph"><span>📷</span>FOTO: urso polar</figcaption>
+        </figure>
+        <div class="afa-minis"><button type="button" class="afa-mini afa-on" data-foto="fotos/polar-1.webp" aria-label="Urso polar em amigurumi: frente"><img src="fotos/polar-1.webp" alt="" loading="lazy"></button><button type="button" class="afa-mini" data-foto="fotos/polar-2.webp" aria-label="Urso polar em amigurumi: costas"><img src="fotos/polar-2.webp" alt="" loading="lazy"></button><button type="button" class="afa-mini" data-foto="fotos/polar-3.webp" aria-label="Urso polar em amigurumi: perfil"><img src="fotos/polar-3.webp" alt="" loading="lazy"></button><button type="button" class="afa-mini" data-foto="fotos/polar-4.webp" aria-label="Urso polar em amigurumi: perfil"><img src="fotos/polar-4.webp" alt="" loading="lazy"></button></div>
+        <small class="afa-aviso">* Imagem ilustrativa, bem próxima da peça original. A foto final fica pronta em breve.</small>
+        <h3>Urso polar</h3>
+        <p>Branquinho e fofo, para a árvore ou para presente.</p>
+        <div class="afa-preco"><strong>R$ 49</strong><small>cerca de 11 cm</small></div>
+        <div class="afa-qtd" aria-label="Quantidade de Urso polar">
+          <button type="button" data-menos="polar" aria-label="Tirar Urso polar">−</button>
+          <output id="afa-q-polar">0</output>
+          <button type="button" data-mais="polar" aria-label="Adicionar Urso polar">+</button>
+        </div>
+      </article>
+      <article class="afa-prod afa-r0" data-id="marrom">
+        <figure class="afa-foto afa-foto-prod">
+          <img src="fotos/marrom-1.webp" alt="Urso marrom em amigurumi" loading="lazy">
+          <figcaption class="afa-ph"><span>📷</span>FOTO: urso marrom</figcaption>
+        </figure>
+        <div class="afa-minis"><button type="button" class="afa-mini afa-on" data-foto="fotos/marrom-1.webp" aria-label="Urso marrom em amigurumi: na árvore"><img src="fotos/marrom-1.webp" alt="" loading="lazy"></button><button type="button" class="afa-mini" data-foto="fotos/marrom-2.webp" aria-label="Urso marrom em amigurumi: frente"><img src="fotos/marrom-2.webp" alt="" loading="lazy"></button><button type="button" class="afa-mini" data-foto="fotos/marrom-3.webp" aria-label="Urso marrom em amigurumi: costas"><img src="fotos/marrom-3.webp" alt="" loading="lazy"></button><button type="button" class="afa-mini" data-foto="fotos/marrom-4.webp" aria-label="Urso marrom em amigurumi: perfil"><img src="fotos/marrom-4.webp" alt="" loading="lazy"></button></div>
+        <h3>Urso marrom</h3>
+        <p>O ursinho de sempre, macio e cheio de carinho.</p>
+        <div class="afa-preco"><strong>R$ 49</strong><small>cerca de 11 cm</small></div>
+        <div class="afa-qtd" aria-label="Quantidade de Urso marrom">
+          <button type="button" data-menos="marrom" aria-label="Tirar Urso marrom">−</button>
+          <output id="afa-q-marrom">0</output>
+          <button type="button" data-mais="marrom" aria-label="Adicionar Urso marrom">+</button>
+        </div>
+      </article>
+      </div>
+      <div class="afa-kits">
+        <div class="afa-tit" style="margin-bottom:22px"><span class="afa-mao">sem tempo de escolher?</span><h2 style="font-size:clamp(28px,4.6vw,40px)">Nossas sugestões</h2><p>Toque em um kit e ele vai para o seu pedido. Depois dá para trocar os personagens.</p></div>
+        <div class="afa-kitgrid">
+        <div class="afa-kit">
+          <h3>Par</h3><p>Rena + boneco de neve</p>
+          <div class="afa-preco"><strong>R$ 89</strong><small>economize R$ 9</small></div>
+          <button type="button" class="afa-comprar" data-kit="rena,neve">Quero este kit</button>
+        </div>
+        <div class="afa-kit">
+          <h3>Trio</h3><p>Rena + urso polar + urso marrom</p>
+          <div class="afa-preco"><strong>R$ 125</strong><small>economize R$ 22</small></div>
+          <button type="button" class="afa-comprar" data-kit="rena,polar,marrom">Quero este kit</button>
+        </div>
+        <div class="afa-kit afa-kit-dest"><span class="afa-selo">mais amado</span>
+          <h3>Coleção completa</h3><p>Os 4 personagens</p>
+          <div class="afa-preco"><strong>R$ 159</strong><small>economize R$ 37</small></div>
+          <button type="button" class="afa-comprar" data-kit="rena,neve,polar,marrom">Quero este kit</button>
+        </div>
+        </div>
+      </div>
+      <p class="afa-pag-info">Monte o pedido aqui e envie pelo WhatsApp: o <b>pagamento é combinado por lá</b>. Dúvidas? <a href="https://wa.me/5581992627544?text=Oi%21%20Vi%20o%20site%20do%20Ateli%C3%AA%20Fam%C3%ADlia%20Alves%20e%20tenho%20uma%20d%C3%BAvida%3A%20" target="_blank" rel="noopener">Fale com a gente no WhatsApp</a>.</p>
+    </div>
+  </section>
+
+  <div class="afa-carrinho" id="afa-carrinho" hidden>
+    <div><b id="afa-c-qtd">0 peças</b><span id="afa-c-desc"></span></div>
+    <div class="afa-c-dir"><strong id="afa-c-total">R$ 0</strong><button type="button" class="afa-comprar" id="afa-c-ir">Finalizar</button></div>
+  </div>
+
+  <div class="afa-modal" id="afa-modal" hidden role="dialog" aria-modal="true" aria-labelledby="afa-m-tit">
+    <div class="afa-m-caixa">
+      <button type="button" class="afa-m-fechar" id="afa-m-fechar" aria-label="Fechar">×</button>
+      <span class="afa-mao" style="font-size:24px;color:var(--verm)">quase lá!</span>
+      <h2 id="afa-m-tit">Seu pedido</h2>
+      <ul class="afa-m-lista" id="afa-m-lista"></ul>
+      <form id="afa-form">
+        <label>Seu nome<input name="nome" required autocomplete="name"></label>
+        <label>WhatsApp<input name="fone" required type="tel" inputmode="tel" placeholder="(81) 9 0000-0000" autocomplete="tel"></label>
+        <fieldset><legend>Como quer receber?</legend>
+          <label class="afa-op"><input type="radio" name="entrega" value="Retirada em João Pessoa" checked><span>Retirar em João Pessoa</span></label>
+          <label class="afa-op"><input type="radio" name="entrega" value="Retirada em Timbaúba"><span>Retirar em Timbaúba</span></label>
+          <label class="afa-op" id="afa-op-envio"><input type="radio" name="entrega" value="Envio"><span>Receber em casa (envio para todo o Brasil)</span><small id="afa-frete-txt"></small></label>
+        </fieldset>
+        <div id="afa-end" hidden>
+          <label>CEP<input name="cep" inputmode="numeric" autocomplete="postal-code"></label>
+          <label>Endereço completo<input name="endereco" autocomplete="street-address" placeholder="Rua, número, bairro, cidade"></label>
+        </div>
+        <div class="afa-m-total"><span>Total</span><strong id="afa-m-total">R$ 0</strong></div>
+        <button type="submit" class="afa-comprar" id="afa-pagar">Enviar pedido pelo WhatsApp</button>
+        <p class="afa-m-obs">O resumo do pedido abre no WhatsApp, pronto para enviar. Lá a gente combina o pagamento, e assim que ele for feito a sua peça entra na produção.</p>
+      </form>
+    </div>
+  </div>
+
+  <section id="afa-como">
+    <div class="afa-wrap">
+      <div class="afa-tit">
+        <span class="afa-mao">simples assim</span>
+        <h2>Como comprar</h2>
+      </div>
+      <ol class="afa-passos">
+        <li><h3>Monte o seu kit</h3><p>Escolha os personagens aqui no site, ou toque numa das nossas sugestões.</p></li>
+        <li><h3>Diga como quer receber</h3><p>Retirada em João Pessoa ou Timbaúba, ou envio para a sua casa.</p></li>
+        <li><h3>Envie e pague</h3><p>O pedido chega no nosso WhatsApp. Lá combinamos o pagamento integral e a sua peça entra na produção.</p></li>
+        <li><h3>Receba até 23/12</h3><p>A gente avisa pelo WhatsApp quando estiver pronta. Dúvidas? É só chamar.</p></li>
+      </ol>
+      <p class="afa-emb afa-mao">Toda peça sai embalada com laço e uma tag pintada à mão ✿</p>
+    </div>
+  </section>
+
+  <section class="afa-prazos">
+    <div class="afa-wrap">
+      <div><span class="afa-mao">pedidos até</span><strong>Sábado, 19/12, 12h</strong><span id="afa-conta"></span></div>
+      <div><span class="afa-mao">entregas até</span><strong>Quarta, 23/12</strong></div>
+      <div><span class="afa-mao">pagamento</span><strong>Combinado no WhatsApp</strong></div>
+    </div>
+  </section>
+
+  <section class="afa-sobre">
+    <div class="afa-wrap">
+      <figure class="afa-foto afa-foto-maos"><img src="fotos/maos-trabalhando.jpg" alt="Mãos fazendo crochê com linha cor de creme" loading="lazy"><figcaption class="afa-ph"><span>📷</span>FOTO: mãos trabalhando</figcaption></figure>
+      <div>
+        <span class="afa-mao" style="font-size:26px;color:var(--verm)">sobre o ateliê</span>
+        <h2>Uma família feita de artesanato</h2>
+        <p>A Adriana tem <b>anos de experiência</b> e <b>milhares de peças vendidas</b>. São milhares de presentes que hoje fazem parte da história de outras famílias.</p>
+        <p>A Duda, estudante de artes visuais, segue o mesmo caminho, ponto a ponto, no crochê.</p>
+        <p>As duas vêm de uma família que ama e faz artesanato. Aqui, o carinho passa de mãe para filha e agora chega até a sua casa.</p>
+        <p class="afa-mao" style="font-size:26px;line-height:1.2;color:var(--pinho2);margin-top:6px">Nada sai de fábrica: cada peça é feita à mão, uma de cada vez.</p>
+        <div class="afa-depois">
+          <span class="afa-mao">depois do Natal…</span>
+          <p style="margin:4px 0 0;color:var(--tinta)">Em janeiro chegam os <b>biscuits da Adriana</b> e as <b>peças personalizadas</b>: lembrancinhas de batizado, naninhas, chocalhos e móbiles de berço.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="afa-final">
+    <div class="afa-neve"></div>
+    <div class="afa-wrap" style="position:relative">
+      <span class="afa-mao" style="font-size:30px;color:var(--ouro)">produção limitada até o Natal</span>
+      <h2>Garanta a sua vaga</h2>
+      <p>Cada peça é feita uma a uma, cerca de duas por dia. Quando a produção fechar, a gente avisa aqui e no Instagram.</p>
+      <div class="afa-btns">
+        <a class="afa-btn afa-btn-wa" href="#afa-colecao">Montar meu pedido</a>
+        <a class="afa-btn afa-btn-cl" href="https://www.instagram.com/ateliefamiliaalves/" target="_blank" rel="noopener">Seguir no Instagram</a>
+      </div>
+      <p class="afa-rod"><a href="https://www.instagram.com/ateliefamiliaalves/" target="_blank" rel="noopener">@ateliefamiliaalves</a> · Amigurumis da Duda · Biscuits da Adriana · João Pessoa (PB) e Timbaúba (PE) · Enviamos para todo o Brasil</p>
+    </div>
+  </section>
+
+  <a class="afa-flut" href="https://wa.me/5581992627544?text=Oi%21%20Vi%20o%20site%20do%20Ateli%C3%AA%20Fam%C3%ADlia%20Alves%20e%20tenho%20uma%20d%C3%BAvida%3A%20" target="_blank" rel="noopener" aria-label="Tirar dúvidas pelo WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg></a>
+</div>
+
+<script>
+/* ====== CONFIG: edite só aqui ====== */
+var AFA = {
+  // >>> ÚNICA COISA PARA ATUALIZAR NO DIA A DIA: total de peças já vendidas (um trio conta 3).
+  //     A barrinha também avança sozinha 2 peças por dia, mesmo sem venda.
+  vendidas: 0,
+  totalPecas: 20,              // produção total até o Natal
+  pecasPorDia: 2,              // ritmo de produção
+  ultimoDiaProducao: "2026-12-22",
+  fimPedidos: "2026-12-19T12:00:00-03:00",
+  fimEnvio: "2026-12-16T23:59:00-03:00",   // depois disso, só retirada (suposição)
+  freteEnvio: 25,              // valor fixo do frete em reais (SUPOSIÇÃO: ajustar)
+  precoKit: [0, 49, 89, 125, 159],          // preço por quantidade de peças (1 a 4)
+  produtos: { rena:"Rena", neve:"Boneco de neve", polar:"Urso polar", marrom:"Urso marrom" },
+  whatsapp: "5581992627544"
+};
+/* =================================== */
+(function(){
+  var $=function(id){return document.getElementById(id)}, Q=function(q){return document.querySelectorAll(q)};
+  var brl=function(v){return 'R$ '+v.toFixed(2).replace('.',',').replace(',00','')};
+  var t=AFA.totalPecas, agora=new Date();
+  var hoje=new Date(agora.getTime()-3*36e5); hoje=Date.UTC(hoje.getUTCFullYear(),hoje.getUTCMonth(),hoje.getUTCDate());
+  var p=AFA.ultimoDiaProducao.split('-'), ult=Date.UTC(+p[0],p[1]-1,+p[2]);
+  var dias=Math.max(0,Math.round((ult-hoje)/864e5)+1);
+  var r=Math.max(0,Math.min(t-AFA.vendidas, AFA.pecasPorDia*dias));
+  var fim=new Date(AFA.fimPedidos), fechado=agora>=fim||r===0;
+  var pct=t?Math.round((t-r)/t*100):100;
+  $('afa-vr').textContent=r; $('afa-vt').textContent=t; $('afa-pct').textContent=pct+'%';
+  setTimeout(function(){$('afa-bar').style.width=(fechado?100:pct)+'%'},150);
+
+  /* ---- carrinho ---- */
+  var cart={}; Object.keys(AFA.produtos).forEach(function(k){cart[k]=0});
+  var qtd=function(){var n=0;for(var k in cart)n+=cart[k];return n};
+  var preco=function(n){var tb=AFA.precoKit;return Math.floor(n/4)*tb[4]+tb[n%4]};
+  var envio=function(){var e=document.querySelector('input[name=entrega]:checked');return e&&e.value==='Envio'};
+  var total=function(){return preco(qtd())+(envio()?AFA.freteEnvio:0)};
+  function render(){
+    var n=qtd(), cheio=n>=r;
+    for(var k in cart){
+      $('afa-q-'+k).textContent=cart[k];
+      document.querySelector('[data-id='+k+']').classList.toggle('afa-tem',cart[k]>0);
+      document.querySelector('[data-menos='+k+']').disabled=cart[k]===0;
+      document.querySelector('[data-mais='+k+']').disabled=cheio||fechado;
+    }
+    $('afa-carrinho').hidden=n===0; $('afa').classList.toggle('afa-tem-carrinho',n>0);
+    $('afa-c-qtd').textContent=n+(n>1?' peças':' peça');
+    var cheia=n*AFA.precoKit[1]-preco(n);
+    $('afa-c-desc').textContent=cheia>0?'você economiza '+brl(cheia):(cheio?'limite da produção':'');
+    $('afa-c-total').textContent=brl(preco(n));
+    $('afa-m-total').textContent=brl(total());
+    var ul=$('afa-m-lista'); ul.innerHTML='';
+    for(var k in cart) if(cart[k]){var li=document.createElement('li');li.innerHTML='<span>'+cart[k]+'× '+AFA.produtos[k]+'</span><span>'+brl(cart[k]*AFA.precoKit[1])+'</span>';ul.appendChild(li)}
+    if(cheia>0){var d=document.createElement('li');d.className='afa-desc';d.innerHTML='<span>Desconto do kit</span><span>− '+brl(cheia)+'</span>';ul.appendChild(d)}
+    if(envio()){var f=document.createElement('li');f.innerHTML='<span>Frete</span><span>'+brl(AFA.freteEnvio)+'</span>';ul.appendChild(f)}
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    if(b.dataset.foto){var art=b.closest('.afa-prod');art.querySelector('.afa-foto-prod img').src=b.dataset.foto;art.querySelectorAll('.afa-mini').forEach(function(x){x.classList.toggle('afa-on',x===b)});return}
+    if(b.dataset.mais&&qtd()<r){cart[b.dataset.mais]++;render()}
+    else if(b.dataset.menos&&cart[b.dataset.menos]>0){cart[b.dataset.menos]--;render()}
+    else if(b.dataset.kit){var ids=b.dataset.kit.split(',');if(ids.length>r){alert('Só restam '+r+' peças na produção de Natal.');return}for(var k in cart)cart[k]=0;ids.forEach(function(k){cart[k]++});render();document.querySelector('.afa-grid4').scrollIntoView({behavior:'smooth',block:'start'})}
+  });
+  /* ---- finalização ---- */
+  var modal=$('afa-modal');
+  $('afa-c-ir').onclick=function(){render();modal.hidden=false;document.body.style.overflow='hidden'};
+  var fecha=function(){modal.hidden=true;document.body.style.overflow=''};
+  $('afa-m-fechar').onclick=fecha; modal.onclick=function(e){if(e.target===modal)fecha()};
+  if(agora>=new Date(AFA.fimEnvio)){var op=$('afa-op-envio');op.querySelector('input').disabled=true;op.style.opacity=.5;$('afa-frete-txt').textContent='Envios encerrados: não chegaria a tempo do Natal.'}
+  else $('afa-frete-txt').textContent='Frete: '+brl(AFA.freteEnvio)+' · pedidos com envio até 16/12';
+  Q('input[name=entrega]').forEach(function(i){i.onchange=function(){$('afa-end').hidden=!envio();$('afa-end').querySelectorAll('input').forEach(function(x){x.required=envio()});render()}});
+  $('afa-form').onsubmit=function(e){
+    e.preventDefault(); var f=e.target, n=qtd(); if(!n) return;
+    var ent=f.entrega.value, nsu='AFA-'+Date.now().toString(36).toUpperCase();
+    var itens=[]; for(var k in cart) if(cart[k]) itens.push(cart[k]+'x '+AFA.produtos[k]);
+    var desc='Kit Natal: '+itens.join(', ')+' | '+ent;
+    viaWhats();
+    function viaWhats(){
+      var m='Oi! Quero fazer este pedido pelo site (#'+nsu+'):\n'+itens.join('\n')+'\nEntrega: '+ent+(envio()?' ('+f.cep.value+', '+f.endereco.value+')':'')+'\nTotal: '+brl(total())+'\nNome: '+f.nome.value+'\nWhatsApp: '+f.fone.value+'\nAguardo os dados para o pagamento!';
+      var u='https://wa.me/'+AFA.whatsapp+'?text='+encodeURIComponent(m);
+      if(!window.open(u,'_blank')) location.href=u;
+    }
+  };
+
+  if(fechado){
+    $('afa').classList.add('afa-fechado');
+    $('afa-vr').parentNode.innerHTML = agora<fim ? '<span>Esgotado!</span> <small>a produção de Natal está completa</small>' : '<span>Encerrado</span> <small>os pedidos de Natal terminaram</small>';
+    $('afa-obs').textContent='Obrigada pelo carinho! Em janeiro chegam os biscuits e as peças personalizadas.';
+    Q('[data-kit]').forEach(function(b){b.disabled=true;b.textContent='Esgotado'});
+  } else {
+    var ms=fim-agora, d=Math.floor(ms/864e5), h=Math.floor(ms%864e5/36e5);
+    $('afa-conta').textContent = d>0 ? 'faltam '+d+(d>1?' dias':' dia')+' e '+h+'h' : 'faltam só '+h+' horas!';
+  }
+  render();
+})();
+</script>
+</body>
+</html>
