@@ -487,7 +487,6 @@ var AFA = {
   ultimoDiaProducao: "2026-12-22",
   fimPedidos: "2026-12-19T12:00:00-03:00",
   fimEnvio: "2026-12-16T23:59:00-03:00",   // depois disso, só retirada (suposição)
-  freteEnvio: 25,              // valor fixo do frete em reais (SUPOSIÇÃO: ajustar)
   precoKit: [0, 49, 89, 125, 159],          // preço por quantidade de peças (1 a 4)
   produtos: { rena:"Rena", neve:"Boneco de neve", polar:"Urso polar", marrom:"Urso marrom" },
   whatsapp: "5581992627544"
@@ -500,18 +499,23 @@ var AFA = {
   var hoje=new Date(agora.getTime()-3*36e5); hoje=Date.UTC(hoje.getUTCFullYear(),hoje.getUTCMonth(),hoje.getUTCDate());
   var p=AFA.ultimoDiaProducao.split('-'), ult=Date.UTC(+p[0],p[1]-1,+p[2]);
   var dias=Math.max(0,Math.round((ult-hoje)/864e5)+1);
-  var r=Math.max(0,Math.min(t-AFA.vendidas, AFA.pecasPorDia*dias));
-  var fim=new Date(AFA.fimPedidos), fechado=agora>=fim||r===0;
-  var pct=t?Math.round((t-r)/t*100):100;
-  $('afa-vr').textContent=r; $('afa-vt').textContent=t; $('afa-pct').textContent=pct+'%';
-  setTimeout(function(){$('afa-bar').style.width=(fechado?100:pct)+'%'},150);
+  var fim=new Date(AFA.fimPedidos), r, fechado, pct;
+  function vagas(){
+    r=Math.max(0,Math.min(t-AFA.vendidas, AFA.pecasPorDia*dias));
+    fechado=agora>=fim||r===0; pct=t?Math.round((t-r)/t*100):100;
+    $('afa-vr').textContent=r; $('afa-vt').textContent=t; $('afa-pct').textContent=pct+'%';
+    setTimeout(function(){$('afa-bar').style.width=(fechado?100:pct)+'%'},150);
+  }
+  vagas();
+  // chamado pelo Firebase quando chega o número real de peças pagas
+  window.AFA_vendidas=function(v){ if(v>AFA.vendidas){AFA.vendidas=v; vagas(); render(); if(fechado) fecha_site();} };
 
   /* ---- carrinho ---- */
   var cart={}; Object.keys(AFA.produtos).forEach(function(k){cart[k]=0});
   var qtd=function(){var n=0;for(var k in cart)n+=cart[k];return n};
   var preco=function(n){var tb=AFA.precoKit;return Math.floor(n/4)*tb[4]+tb[n%4]};
   var envio=function(){var e=document.querySelector('input[name=entrega]:checked');return e&&e.value==='Envio'};
-  var total=function(){return preco(qtd())+(envio()?AFA.freteEnvio:0)};
+  var total=function(){return preco(qtd())};
   function render(){
     var n=qtd(), cheio=n>=r;
     for(var k in cart){
@@ -529,7 +533,7 @@ var AFA = {
     var ul=$('afa-m-lista'); ul.innerHTML='';
     for(var k in cart) if(cart[k]){var li=document.createElement('li');li.innerHTML='<span>'+cart[k]+'× '+AFA.produtos[k]+'</span><span>'+brl(cart[k]*AFA.precoKit[1])+'</span>';ul.appendChild(li)}
     if(cheia>0){var d=document.createElement('li');d.className='afa-desc';d.innerHTML='<span>Desconto do kit</span><span>− '+brl(cheia)+'</span>';ul.appendChild(d)}
-    if(envio()){var f=document.createElement('li');f.innerHTML='<span>Frete</span><span>'+brl(AFA.freteEnvio)+'</span>';ul.appendChild(f)}
+    if(envio()){var f=document.createElement('li');f.innerHTML='<span>Frete</span><span>a combinar com o vendedor</span>';ul.appendChild(f)}
   }
   document.addEventListener('click',function(e){
     var b=e.target.closest('button'); if(!b) return;
@@ -544,32 +548,58 @@ var AFA = {
   var fecha=function(){modal.hidden=true;document.body.style.overflow=''};
   $('afa-m-fechar').onclick=fecha; modal.onclick=function(e){if(e.target===modal)fecha()};
   if(agora>=new Date(AFA.fimEnvio)){var op=$('afa-op-envio');op.querySelector('input').disabled=true;op.style.opacity=.5;$('afa-frete-txt').textContent='Envios encerrados: não chegaria a tempo do Natal.'}
-  else $('afa-frete-txt').textContent='Frete: '+brl(AFA.freteEnvio)+' · pedidos com envio até 16/12';
+  else $('afa-frete-txt').textContent='Frete a combinar com o vendedor · pedidos com envio até 16/12';
   Q('input[name=entrega]').forEach(function(i){i.onchange=function(){$('afa-end').hidden=!envio();$('afa-end').querySelectorAll('input').forEach(function(x){x.required=envio()});render()}});
   $('afa-form').onsubmit=function(e){
     e.preventDefault(); var f=e.target, n=qtd(); if(!n) return;
     var ent=f.entrega.value, nsu='AFA-'+Date.now().toString(36).toUpperCase();
     var itens=[]; for(var k in cart) if(cart[k]) itens.push(cart[k]+'x '+AFA.produtos[k]);
-    var desc='Kit Natal: '+itens.join(', ')+' | '+ent;
-    viaWhats();
+    var btn=$('afa-pagar'); btn.disabled=true; btn.textContent='Enviando…';
+    var pedido={nsu:nsu, itens:itens.join(', '), pecas:n, total:total(), entrega:ent,
+      nome:f.nome.value.trim().slice(0,80), fone:f.fone.value.trim().slice(0,30),
+      cep:envio()?f.cep.value.trim().slice(0,12):'', endereco:envio()?f.endereco.value.trim().slice(0,200):''};
+    var salvar = window.AFA_salvarPedido ? window.AFA_salvarPedido(pedido) : Promise.resolve();
+    // espera no máximo 4 segundos pelo registro; o WhatsApp abre de qualquer jeito
+    Promise.race([salvar, new Promise(function(ok){setTimeout(ok,4000)})]).catch(function(){}).then(function(){
+      btn.disabled=false; btn.textContent='Enviar pedido pelo WhatsApp'; viaWhats();
+    });
     function viaWhats(){
-      var m='Oi! Quero fazer este pedido pelo site (#'+nsu+'):\n'+itens.join('\n')+'\nEntrega: '+ent+(envio()?' ('+f.cep.value+', '+f.endereco.value+')':'')+'\nTotal: '+brl(total())+'\nNome: '+f.nome.value+'\nWhatsApp: '+f.fone.value+'\nAguardo os dados para o pagamento!';
+      var m='Oi! Quero fazer este pedido pelo site (#'+nsu+'):\n'+itens.join('\n')+'\nEntrega: '+ent+(envio()?' ('+f.cep.value+', '+f.endereco.value+')':'')+'\nTotal: '+brl(total())+(envio()?' + frete a combinar':'')+'\nNome: '+f.nome.value+'\nWhatsApp: '+f.fone.value+'\nAguardo os dados para o pagamento!';
       var u='https://wa.me/'+AFA.whatsapp+'?text='+encodeURIComponent(m);
-      if(!window.open(u,'_blank')) location.href=u;
+      location.href=u;
     }
   };
 
-  if(fechado){
+  function fecha_site(){
     $('afa').classList.add('afa-fechado');
     $('afa-vr').parentNode.innerHTML = agora<fim ? '<span>Esgotado!</span> <small>a produção de Natal está completa</small>' : '<span>Encerrado</span> <small>os pedidos de Natal terminaram</small>';
     $('afa-obs').textContent='Obrigada pelo carinho! Em janeiro chegam os biscuits e as peças personalizadas.';
     Q('[data-kit]').forEach(function(b){b.disabled=true;b.textContent='Esgotado'});
-  } else {
+  }
+  if(fechado) fecha_site();
+  else {
     var ms=fim-agora, d=Math.floor(ms/864e5), h=Math.floor(ms%864e5/36e5);
     $('afa-conta').textContent = d>0 ? 'faltam '+d+(d>1?' dias':' dia')+' e '+h+'h' : 'faltam só '+h+' horas!';
   }
   render();
 })();
+</script>
+
+<!-- Firebase: registra os pedidos e lê o número de peças pagas. Configuração em firebase-config.js -->
+<script src="firebase-config.js"></script>
+<script type="module">
+  const cfg = window.AFA_FIREBASE;
+  if (cfg && cfg.apiKey) {
+    const V = "10.12.2";
+    const { initializeApp } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
+    const fs = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`);
+    const db = fs.getFirestore(initializeApp(cfg));
+    window.AFA_salvarPedido = (p) => fs.addDoc(fs.collection(db, "pedidos"),
+      { ...p, status: "novo", criadoEm: fs.serverTimestamp() });
+    fs.getDoc(fs.doc(db, "publico", "contador")).then(d => {
+      if (d.exists() && window.AFA_vendidas) window.AFA_vendidas(d.data().vendidas || 0);
+    }).catch(() => {});
+  }
 </script>
 </body>
 </html>
