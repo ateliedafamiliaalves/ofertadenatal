@@ -165,6 +165,11 @@ button.afa-comprar{border:0;cursor:pointer;font-family:Nunito,sans-serif;font-si
 .afa-m-total{display:flex;justify-content:space-between;align-items:baseline;margin:8px 0 14px;font-weight:800}
 .afa-m-total strong{font:900 30px Fraunces,serif;color:var(--verm)}
 #afa-pagar{width:100%;margin:0}
+#afa-resumo{width:100%;border:2px dashed var(--linha);border-radius:16px;background:#fffdf8;padding:12px 14px;font:14.5px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--tinta);resize:vertical;margin-bottom:12px}
+.afa-ok{font:900 24px Fraunces,serif;color:#2c6b50;margin:0 0 6px!important}
+#afa-resumo-box .afa-comprar{width:100%;margin:0 0 10px}
+.afa-comprar.afa-sec{background:var(--pinho);box-shadow:0 4px 0 #12382a}
+.afa-voltar{background:none;border:0;color:var(--suave);font:700 14px Nunito,sans-serif;cursor:pointer;width:100%;padding:8px}
 .afa .afa-m-obs{font-size:13.5px;color:var(--suave);margin-top:10px;text-align:center}
 .afa-minis{display:flex;gap:8px;margin:-6px 8px 14px}
 .afa-mini{flex:1;aspect-ratio:1;padding:0;border:2px solid transparent;border-radius:12px;overflow:hidden;cursor:pointer;background:var(--creme2);opacity:.7;transition:opacity .2s,border-color .2s}
@@ -411,9 +416,17 @@ button.afa-comprar{border:0;cursor:pointer;font-family:Nunito,sans-serif;font-si
           <label>Endereço completo<input name="endereco" autocomplete="street-address" placeholder="Rua, número, bairro, cidade"></label>
         </div>
         <div class="afa-m-total"><span>Total</span><strong id="afa-m-total">R$ 0</strong></div>
-        <button type="submit" class="afa-comprar" id="afa-pagar">Enviar pedido pelo WhatsApp</button>
-        <p class="afa-m-obs">O resumo do pedido abre no WhatsApp, pronto para enviar. Lá a gente combina o pagamento, e assim que ele for feito a sua peça entra na produção.</p>
+        <button type="submit" class="afa-comprar" id="afa-pagar">Gerar resumo do pedido</button>
+        <p class="afa-m-obs">No próximo passo você copia o resumo e manda no nosso WhatsApp. Lá a gente combina o pagamento, e assim que ele for feito a sua peça entra na produção.</p>
       </form>
+      <div id="afa-resumo-box" hidden>
+        <p class="afa-ok">✓ Pedido pronto!</p>
+        <p class="afa-m-obs" style="text-align:left;margin:0 0 10px">Agora é só <b>copiar o resumo</b> e enviar no WhatsApp da Duda. Se o WhatsApp abrir com a mensagem já escrita, é só tocar em enviar.</p>
+        <textarea id="afa-resumo" readonly rows="14"></textarea>
+        <button type="button" class="afa-comprar afa-sec" id="afa-copiar">📋 Copiar resumo</button>
+        <a class="afa-comprar" id="afa-abrir-wa" href="#" target="_blank" rel="noopener">Abrir o WhatsApp da Duda</a>
+        <button type="button" class="afa-voltar" id="afa-voltar">← voltar e editar o pedido</button>
+      </div>
     </div>
   </div>
 
@@ -550,25 +563,44 @@ var AFA = {
   if(agora>=new Date(AFA.fimEnvio)){var op=$('afa-op-envio');op.querySelector('input').disabled=true;op.style.opacity=.5;$('afa-frete-txt').textContent='Envios encerrados: não chegaria a tempo do Natal.'}
   else $('afa-frete-txt').textContent='Frete a combinar com o vendedor · pedidos com envio até 16/12';
   Q('input[name=entrega]').forEach(function(i){i.onchange=function(){$('afa-end').hidden=!envio();$('afa-end').querySelectorAll('input').forEach(function(x){x.required=envio()});render()}});
+  var ENTREGA={'Retirada em João Pessoa':'Retirada em João Pessoa','Retirada em Timbaúba':'Retirada em Timbaúba','Envio':'Receber em casa (envio)'};
   $('afa-form').onsubmit=function(e){
     e.preventDefault(); var f=e.target, n=qtd(); if(!n) return;
-    var ent=f.entrega.value, nsu='AFA-'+Date.now().toString(36).toUpperCase();
-    var itens=[]; for(var k in cart) if(cart[k]) itens.push(cart[k]+'x '+AFA.produtos[k]);
-    var btn=$('afa-pagar'); btn.disabled=true; btn.textContent='Enviando…';
+    var ent=f.entrega.value, agoraP=new Date();
+    var nsu='AFA-'+(Date.now().toString(36).slice(-3)+Math.random().toString(36).slice(2,4)).toUpperCase();
+    var itens=[], linhas=[]; for(var k in cart) if(cart[k]){itens.push(cart[k]+'x '+AFA.produtos[k]); linhas.push('• '+cart[k]+'x '+AFA.produtos[k])}
+    var cheia=n*AFA.precoKit[1]-preco(n);
+    var data=agoraP.toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+    var nome=f.nome.value.trim(), fone=f.fone.value.trim(), cep=envio()?f.cep.value.trim():'', end=envio()?f.endereco.value.trim():'';
+    var r=['🎄 PEDIDO · ATELIÊ FAMÍLIA ALVES','Código: #'+nsu,'Data: '+data,'',
+      '👤 Cliente: '+nome,'📱 WhatsApp: '+fone,'',
+      '🧶 Produtos ('+n+(n>1?' peças':' peça')+'):'].concat(linhas).concat([
+      cheia>0?'Desconto do kit: − '+brl(cheia):null,
+      '💰 Total das peças: '+brl(total()),'',
+      '📦 Entrega: '+ENTREGA[ent],
+      envio()?'Endereço: '+end:null, envio()?'CEP: '+cep:null,
+      envio()?'Frete: a combinar com o vendedor':null,
+      'Prazo: até 23/12','',
+      '💳 Pagamento: integral, a combinar pelo WhatsApp']).filter(function(x){return x!==null}).join('\n');
+    var btn=$('afa-pagar'); btn.disabled=true; btn.textContent='Registrando…';
     var pedido={nsu:nsu, itens:itens.join(', '), pecas:n, total:total(), entrega:ent,
-      nome:f.nome.value.trim().slice(0,80), fone:f.fone.value.trim().slice(0,30),
-      cep:envio()?f.cep.value.trim().slice(0,12):'', endereco:envio()?f.endereco.value.trim().slice(0,200):''};
+      nome:nome.slice(0,80), fone:fone.slice(0,30), cep:cep.slice(0,12), endereco:end.slice(0,200)};
     var salvar = window.AFA_salvarPedido ? window.AFA_salvarPedido(pedido) : Promise.resolve();
-    // espera no máximo 4 segundos pelo registro; o WhatsApp abre de qualquer jeito
     Promise.race([salvar, new Promise(function(ok){setTimeout(ok,4000)})]).catch(function(){}).then(function(){
-      btn.disabled=false; btn.textContent='Enviar pedido pelo WhatsApp'; viaWhats();
+      btn.disabled=false; btn.textContent='Gerar resumo do pedido';
+      $('afa-resumo').value=r;
+      $('afa-abrir-wa').href='https://wa.me/'+AFA.whatsapp+'?text='+encodeURIComponent('Oi, Duda! Fiz meu pedido pelo site:\n\n'+r);
+      f.hidden=true; $('afa-m-lista').hidden=true; $('afa-resumo-box').hidden=false;
+      $('afa-m-tit').textContent='Seu resumo'; modal.querySelector('.afa-m-caixa').scrollTop=0;
     });
-    function viaWhats(){
-      var m='Oi! Quero fazer este pedido pelo site (#'+nsu+'):\n'+itens.join('\n')+'\nEntrega: '+ent+(envio()?' ('+f.cep.value+', '+f.endereco.value+')':'')+'\nTotal: '+brl(total())+(envio()?' + frete a combinar':'')+'\nNome: '+f.nome.value+'\nWhatsApp: '+f.fone.value+'\nAguardo os dados para o pagamento!';
-      var u='https://wa.me/'+AFA.whatsapp+'?text='+encodeURIComponent(m);
-      location.href=u;
-    }
   };
+  $('afa-copiar').onclick=function(){
+    var t=$('afa-resumo'), b=this, ok=function(){b.textContent='✓ Copiado! Agora cole no WhatsApp';setTimeout(function(){b.textContent='📋 Copiar resumo'},3000)};
+    if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(t.value).then(ok,function(){t.select();document.execCommand('copy');ok()});
+    else {t.select();document.execCommand('copy');ok()}
+  };
+  $('afa-voltar').onclick=function(){$('afa-form').hidden=false;$('afa-m-lista').hidden=false;$('afa-resumo-box').hidden=true;$('afa-m-tit').textContent='Seu pedido'};
+
 
   function fecha_site(){
     $('afa').classList.add('afa-fechado');
