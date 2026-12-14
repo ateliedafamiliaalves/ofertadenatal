@@ -576,16 +576,16 @@ var AFA = {
     var cheia=n*AFA.precoKit[1]-preco(n);
     var data=agoraP.toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
     var nome=f.nome.value.trim(), fone=f.fone.value.trim(), cep=envio()?f.cep.value.trim():'', end=envio()?f.endereco.value.trim():'';
-    var r=['🎄 PEDIDO · ATELIÊ FAMÍLIA ALVES','Código: #'+nsu,'Data: '+data,'',
-      '👤 Cliente: '+nome,'📱 WhatsApp: '+fone,'',
-      '🧶 Produtos ('+n+(n>1?' peças':' peça')+'):'].concat(linhas).concat([
-      cheia>0?'Desconto do kit: − '+brl(cheia):null,
-      '💰 Total das peças: '+brl(total()),'',
-      '📦 Entrega: '+ENTREGA[ent],
+    var r=['*PEDIDO · ATELIÊ FAMÍLIA ALVES*','Código: #'+nsu,'Data: '+data,'',
+      'Cliente: '+nome,'WhatsApp: '+fone,'',
+      '*Produtos* ('+n+(n>1?' peças':' peça')+'):'].concat(linhas).concat([
+      cheia>0?'Desconto do kit: -'+' '+brl(cheia):null,
+      '*Total das peças: '+brl(total())+'*','',
+      '*Entrega:* '+ENTREGA[ent],
       envio()?'Endereço: '+end:null, envio()?'CEP: '+cep:null,
       envio()?'Frete: a combinar com o vendedor':null,
       'Prazo: até 23/12','',
-      '💳 Pagamento: integral, a combinar pelo WhatsApp']).filter(function(x){return x!==null}).join('\n');
+      '*Pagamento:* integral, a combinar pelo WhatsApp']).filter(function(x){return x!==null}).join('\n');
     var btn=$('afa-pagar'); btn.disabled=true; btn.textContent='Registrando…';
     var pedido={nsu:nsu, itens:itens.join(', '), pecas:n, total:total(), entrega:ent,
       nome:nome.slice(0,80), fone:fone.slice(0,30), cep:cep.slice(0,12), endereco:end.slice(0,200)};
